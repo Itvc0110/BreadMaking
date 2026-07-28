@@ -1,0 +1,84 @@
+{
+  "cash": 5683557,
+  "initial_capital": 20000000,
+  "lots": [
+    {
+      "symbol": "HDB",
+      "shares": 100,
+      "buy_price": 25850,
+      "buy_date": "2026-07-27",
+      "buy_cost": 2588878
+    },
+    {
+      "symbol": "CTG",
+      "shares": 100,
+      "buy_price": 29000,
+      "buy_date": "2026-07-27",
+      "buy_cost": 2904350
+    },
+    {
+      "symbol": "SAB",
+      "shares": 100,
+      "buy_price": 46500,
+      "buy_date": "2026-07-27",
+      "buy_cost": 4656975
+    },
+    {
+      "symbol": "HPG",
+      "shares": 200,
+      "buy_price": 20800,
+      "buy_date": "2026-07-27",
+      "buy_cost": 4166240
+    }
+  ],
+  "trades": [
+    {
+      "date": "2026-07-27",
+      "symbol": "HDB",
+      "side": "BUY",
+      "shares": 100,
+      "price": 25850,
+      "gross": 2585000,
+      "fee": 3878,
+      "tax": 0,
+      "net_cash": -2588878,
+      "note": ""
+    },
+    {
+      "date": "2026-07-27",
+      "symbol": "CTG",
+      "side": "BUY",
+      "shares": 100,
+      "price": 29000,
+      "gross": 2900000,
+      "fee": 4350,
+      "tax": 0,
+      "net_cash": -2904350,
+      "note": ""
+    },
+    {
+      "date": "2026-07-27",
+      "symbol": "SAB",
+      "side": "BUY",
+      "shares": 100,
+      "price": 46500,
+      "gross": 4650000,
+      "fee": 6975,
+      "tax": 0,
+      "net_cash": -4656975,
+      "note": ""
+    },
+    {
+      "date": "2026-07-27",
+      "symbol": "HPG",
+      "side": "BUY",
+      "shares": 200,
+      "price": 20800,
+      "gross": 4160000,
+      "fee": 6240,
+      "tax": 0,
+      "net_cash": -4166240,
+      "note": ""
+    }
+  ]
+}

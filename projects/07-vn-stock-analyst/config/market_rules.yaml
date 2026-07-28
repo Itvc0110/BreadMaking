@@ -1,0 +1,107 @@
+# Luật thị trường chứng khoán Việt Nam — mã hóa cứng để code ép, không để người nhớ.
+#
+# MỌI mục phải có source_url + verified_date. Task tái kiểm tra HẰNG QUÝ:
+# 2026-2028 là giai đoạn thay đổi quy định mạnh nhất lịch sử TTCK VN
+# (pilot intraday/bán khống, CCP Q1/2027, nghị định TNCN, FTSE 21/09/2026).
+
+meta:
+  verified_date: 2026-07-27
+  next_review: 2026-10-27
+  note: >
+    Các giá trị dưới đây lấy từ nghiên cứu ngày 2026-07-27. Trước khi dùng tiền
+    thật, đối chiếu lại với biểu phí của chính công ty chứng khoán bạn dùng —
+    phí môi giới khác nhau theo từng công ty và theo giá trị giao dịch.
+
+# ─────────────────────────────────────────────────────────────────
+# Biên độ dao động. VN KHÔNG có ngắt mạch (circuit breaker) —
+# chỉ có biên độ. Nghĩa là một mã có thể nằm sàn NHIỀU PHIÊN LIÊN TIẾP
+# và bạn KHÔNG BÁN ĐƯỢC. Đây là rủi ro lớn nhất mà người mới hay bỏ qua.
+# ─────────────────────────────────────────────────────────────────
+price_limits:
+  HOSE:
+    daily_pct: 7.0
+    first_day_pct: 20.0      # ngày chào sàn
+  HNX:
+    daily_pct: 10.0
+    first_day_pct: 30.0
+  UPCOM:
+    daily_pct: 15.0
+    first_day_pct: 40.0
+  has_circuit_breaker: false
+  source_url: https://www.hsx.vn
+  verified_date: 2026-07-27
+
+# ─────────────────────────────────────────────────────────────────
+# Thanh toán T+2. Mua hôm nay (T) → cổ phiếu về tài khoản CHIỀU T+2.
+# Không có cách nào bán sớm hơn. Điều này khiến mọi chiến thuật
+# giữ dưới 3 ngày là BẤT KHẢ THI VỀ CƠ HỌC.
+# ─────────────────────────────────────────────────────────────────
+settlement:
+  cycle_days: 2
+  sellable_from_session: 2       # T+2
+  sellable_from_time: "13:00"    # chiều T+2, giờ VN
+  timezone: Asia/Ho_Chi_Minh
+  source_url: https://vsdc.vn
+  verified_date: 2026-07-27
+
+# ─────────────────────────────────────────────────────────────────
+# Lô và bước giá (HOSE). Lô 100 là ràng buộc CƠ HỌC quan trọng nhất
+# với tài khoản nhỏ: VIC 214.000đ/cp → 1 lô = 21,4 triệu.
+# ─────────────────────────────────────────────────────────────────
+lot:
+  round_lot: 100
+  min_order_lots: 1
+
+tick_size_hose:            # VND, theo khoảng giá
+  bands:
+    - max_price: 9990      # dưới 10.000
+      tick: 10
+    - max_price: 49950     # 10.000 – 49.950
+      tick: 50
+    - max_price: null      # từ 50.000 trở lên
+      tick: 100
+  source_url: https://www.hsx.vn
+  verified_date: 2026-07-27
+
+# ─────────────────────────────────────────────────────────────────
+# Chi phí. Đây là thứ giết mọi chiến thuật lướt sóng:
+# khứ hồi ~0,4–0,7% trong khi biên lợi thế kỳ vọng của hệ thống
+# chỉ 2–5%/NĂM. Giao dịch nhiều = thua chắc.
+# ─────────────────────────────────────────────────────────────────
+costs:
+  sell_tax_pct: 0.1              # thuế TNCN trên GIÁ TRỊ BÁN, kể cả khi lỗ
+  brokerage_pct_buy: 0.15        # điển hình online; ĐỔI theo cty CK của bạn
+  brokerage_pct_sell: 0.15
+  round_trip_pct_estimate: 0.40  # 0,15 + 0,15 + 0,10
+  dividend_tax_pct: 5.0          # cổ tức tiền mặt
+  source_url: https://thuvienphapluat.vn
+  verified_date: 2026-07-27
+
+# ─────────────────────────────────────────────────────────────────
+# Phiên giao dịch (giờ VN)
+# ─────────────────────────────────────────────────────────────────
+sessions:
+  ato: {start: "09:00", end: "09:15"}
+  morning: {start: "09:15", end: "11:30"}
+  lunch_break: {start: "11:30", end: "13:00"}
+  afternoon: {start: "13:00", end: "14:30"}
+  atc: {start: "14:30", end: "14:45"}
+  timezone: Asia/Ho_Chi_Minh
+
+# ─────────────────────────────────────────────────────────────────
+# Loại trừ khỏi khuyến nghị
+# ─────────────────────────────────────────────────────────────────
+exclusions:
+  trading_status_codes: [RES, CTR, SUS]   # hạn chế / kiểm soát / đình chỉ
+  min_avg_daily_value_vnd: 2_000_000_000  # thanh khoản tối thiểu ~2 tỷ/phiên
+  max_lot_cost_pct_of_capital: 35.0       # 1 lô không được > 35% vốn
+
+# ─────────────────────────────────────────────────────────────────
+# Những gì PHÁP LUẬT không cho phép — hệ thống không được sinh ra
+# ─────────────────────────────────────────────────────────────────
+prohibited:
+  short_selling: true       # cấm ở VN suốt pilot 2026-2028
+  intraday_t0: true         # chưa cho phép với nhà đầu tư cá nhân
+  note: >
+    Không sinh tín hiệu BÁN KHỐNG hay lướt T0. Chia sẻ khuyến nghị
+    ra công chúng cần giấy phép tư vấn đầu tư của UBCKNN.

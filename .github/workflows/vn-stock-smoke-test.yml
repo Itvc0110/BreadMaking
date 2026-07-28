@@ -1,0 +1,31 @@
+name: VN stock — smoke test nguồn dữ liệu
+
+# Cổng gác của projects/07-vn-stock-analyst.
+# Trả lời câu hỏi quyết định kiến trúc: IP datacenter của GitHub Actions
+# có gọi được API chứng khoán VN không, hay bị Cloudflare chặn như TCBS.
+# Chạy tay từ tab Actions, hoặc hằng tuần để phát hiện nguồn chết.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * 1'   # 09:00 giờ VN thứ Hai — cảnh báo sớm khi nguồn chết
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Cài dependencies
+        run: pip install --quiet requests vnstock
+
+      - name: Ghi lại phiên bản vnstock thật
+        # ARCHITECTURE.md §10 mục 2 — research trả về mâu thuẫn 4.0.5 vs 4.0.4.
+        run: pip show vnstock | head -3
+
+      - name: Chạy smoke test
+        run: python projects/07-vn-stock-analyst/smoke_test.py
